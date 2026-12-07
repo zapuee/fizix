@@ -1,17 +1,22 @@
 mod primitive;
 mod comp;
+mod base;
 mod shared_type;
 
 use macroquad::{color::BLACK, window::{clear_background, next_frame}};
-use crate::comp::world::{self, World};
+use crate::base::{object::Object, world::World};
 
 
 #[macroquad::main("fizix demo")]
 async fn main() {
-    let test_world = World::new();
+    let mut wrld = World::new(None);
+    let obj = Object::new();
+    wrld.add_obj(obj);
 
     loop {
         clear_background(BLACK);
+
+        wrld.step();
 
         next_frame().await;
     }

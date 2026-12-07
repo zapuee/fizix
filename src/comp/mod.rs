@@ -1,3 +1,3 @@
 pub mod rigidbody;
-pub mod obj;
-pub mod world;
+pub mod renderer;
+pub mod drawable;

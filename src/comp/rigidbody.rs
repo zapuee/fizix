@@ -1,9 +1,10 @@
 use crate::primitive::Vec2;
 
+#[derive(Clone)]
 pub struct RigidBodyState {
-    position: Vec2,
-    velocity: Vec2,
-    acceleration: Vec2,
+    pub position: Vec2,
+    pub velocity: Vec2,
+    pub acceleration: Vec2,
 }
 
 pub trait RigidBody {
@@ -14,7 +15,5 @@ pub trait RigidBody {
         state.position = state.position + state.velocity;
         state.velocity = state.velocity + state.acceleration;
     } 
-
-    fn render(&self);
 }
 
