@@ -1,12 +1,12 @@
 
-use crate::{comp::rigidbody::{RigidBody, RigidBodyState}, primitive::Vec2};
+use crate::{comp::{drawable::Drawable, rigidbody::{RigidBody, RigidBodyState}}, primitive::Vec2};
 
 #[derive(Clone)]
-pub struct Object {
+pub struct Circle {
     rigid_body_state: RigidBodyState
 }
 
-impl Object {
+impl Circle {
     pub fn new() -> Self {
         Self {
             rigid_body_state: RigidBodyState {
@@ -18,7 +18,7 @@ impl Object {
     }
 }
 
-impl RigidBody for Object {
+impl RigidBody for Circle {
     fn body_state(&mut self) -> &mut RigidBodyState {
         &mut self.rigid_body_state
     }
