@@ -3,8 +3,8 @@ use std::ops::{Add, Div, Mul, Sub};
 
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Vec2 {
-    x: Coordinate,
-    y: Coordinate,
+    pub x: Coordinate,
+    pub y: Coordinate,
 }
 
 impl Vec2 {

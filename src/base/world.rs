@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use crate::{base::objects::{self, Shapes}, shared_type::ObjectID};
+use crate::{base::objects::{self, Shapes}, comp::{drawable::Drawable, rigidbody::RigidBody}, shared_type::ObjectID};
 
 
 pub struct World {
@@ -38,9 +38,10 @@ impl World {
         id
     }
 
-    pub fn step(&self) {
-        for obj in &self.objects {
-
+    pub fn step(&mut self, dt: &f32) {
+        for obj in &mut self.objects {
+            obj.update(dt);
+            obj.render();
         }
     }
 }
