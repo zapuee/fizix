@@ -1,4 +1,4 @@
-use crate::primitive::Vec2;
+use crate::{primitive::Vec2, shared_type::Coordinate};
 
 #[derive(Clone)]
 pub struct RigidBodyState {
@@ -10,10 +10,10 @@ pub struct RigidBodyState {
 pub trait RigidBody {
     fn body_state(&mut self) -> &mut RigidBodyState;
 
-    fn update(&mut self, dt: &f32) {
+    fn update(&mut self, dt: f32) {
         let state = self.body_state();
-        state.position = state.position + state.velocity;
-        state.velocity = state.velocity + state.acceleration;
+        state.velocity = state.velocity + state.acceleration * dt;
+        state.position = state.position + state.velocity * dt;
     } 
 }
 

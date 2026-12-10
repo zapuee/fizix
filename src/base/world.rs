@@ -6,6 +6,7 @@ pub struct World {
     objects: Vec<Shapes>,
     obj_id_map: HashMap<ObjectID, usize>,
     obj_id_map_index: ObjectID,
+    gravity: f32,
 }
 
 impl World {
@@ -21,7 +22,8 @@ impl World {
         Self {
             objects: objects,
             obj_id_map: obj_id_map,
-            obj_id_map_index: obj_id_map_index
+            obj_id_map_index: obj_id_map_index,
+            gravity: 10.0
         }
     }
 
@@ -38,7 +40,7 @@ impl World {
         id
     }
 
-    pub fn step(&mut self, dt: &f32) {
+    pub fn step(&mut self, dt: f32) {
         for obj in &mut self.objects {
             obj.update(dt);
             obj.render();

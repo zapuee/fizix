@@ -16,7 +16,7 @@ impl RigidBody for Shapes {
         }
     }
 
-    fn update(&mut self, dt: &f32) {
+    fn update(&mut self, dt: f32) {
         match self {
             Self::Circle(circle) => circle.update(dt),
             Self::Rectangle(rectangle) => rectangle.update(dt),

@@ -12,7 +12,7 @@ async fn main() {
     let mut wrld = World::new(None);
     let mut obj = circle::Circle::new();
     let mut state = obj.body_state();
-    state.acceleration.y = 0.05;
+    state.acceleration.y = 10.0;
     state.position.x = 10.0;
     wrld.add_obj(obj);
 
@@ -20,7 +20,7 @@ async fn main() {
         let dt = get_frame_time();
         clear_background(BLACK);
 
-        wrld.step(&dt);
+        wrld.step(dt);
 
         next_frame().await;
     }
